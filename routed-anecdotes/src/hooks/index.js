@@ -12,8 +12,6 @@ export const useField = (type) => {
     setValue('')
   }
 
-  
-
   return { type, value, onChange, reset }
 }
 
@@ -24,5 +22,10 @@ export const useAnecdotes = () => {
     anecdoteService.getAll().then(data => setAnecdotes(data))
   }, [])
 
-  return { anecdotes }
+  const addAnecdote = async (anecdote) => {
+    const newAnecdote = await anecdoteService.createNew(anecdote)
+    setAnecdotes(current => current.concat(newAnecdote))
+  }
+
+  return { anecdotes, addAnecdote }
 }
