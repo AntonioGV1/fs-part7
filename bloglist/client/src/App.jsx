@@ -17,6 +17,7 @@ import Navigation from './components/Navigation'
 import Notification from './components/Notification'
 import ErrorBoundary from './components/ErrorBoundary'
 import UserList from './components/UserList'
+import UserView from './components/UserView'
 import { useNotify } from './stores/notificationStore'
 import { useBlogs, useBlogActions } from './stores/blogStore'
 import { useUser, useUserActions } from './stores/userStore'
@@ -111,6 +112,8 @@ const App = () => {
           <Route path="/" element={<BlogList blogs={blogs} />} />
 
           <Route path="/users" element={<UserList />} />
+
+          <Route path="/users/:id" element={<UserView />} />
 
           <Route
             path="/login"

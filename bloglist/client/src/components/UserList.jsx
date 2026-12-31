@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react'
+import { Link } from 'react-router-dom'
 import {
   Table,
   TableBody,
@@ -29,13 +30,17 @@ const UserList = () => {
           <TableHead>
             <TableRow>
               <TableCell>name</TableCell>
+              <TableCell>username</TableCell>
               <TableCell>blogs created</TableCell>
             </TableRow>
           </TableHead>
           <TableBody>
             {users.map(user => (
               <TableRow key={user.id}>
-                <TableCell>{user.name}</TableCell>
+                <TableCell>
+                  <Link to={`/users/${user.id}`}>{user.name}</Link>
+                </TableCell>
+                <TableCell>{user.username}</TableCell>
                 <TableCell>{user.blogs.length}</TableCell>
               </TableRow>
             ))}
