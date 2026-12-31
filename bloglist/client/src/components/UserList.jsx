@@ -28,7 +28,7 @@ const UserList = () => {
       <TableContainer component={Paper} sx={{ marginTop: 2 }}>
         <Table>
           <TableHead>
-            <TableRow>
+            <TableRow sx={{ '& th': { fontWeight: 'bold' } }}>
               <TableCell>name</TableCell>
               <TableCell>username</TableCell>
               <TableCell>blogs created</TableCell>
@@ -36,7 +36,7 @@ const UserList = () => {
           </TableHead>
           <TableBody>
             {users.map(user => (
-              <TableRow key={user.id}>
+              <TableRow key={user.id} hover>
                 <TableCell>
                   <Link to={`/users/${user.id}`}>{user.name}</Link>
                 </TableCell>

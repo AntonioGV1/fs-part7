@@ -4,6 +4,9 @@ import {
   CardActions,
   Button,
   Typography,
+  List,
+  ListItem,
+  ListItemText,
 } from '@mui/material'
 
 import CommentForm from './CommentForm'
@@ -68,11 +71,13 @@ const BlogView = ({ blog, user, likeBlog, removeBlog }) => {
 
         <CommentForm blogId={blog.id} />
 
-        <ul>
+        <List>
           {(blog.comments ?? []).map((comment, index) => (
-            <li key={index}>{comment}</li>
+            <ListItem key={index} divider>
+              <ListItemText primary={comment} />
+            </ListItem>
           ))}
-        </ul>
+        </List>
       </CardContent>
     </Card>
   )

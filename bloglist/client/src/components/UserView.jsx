@@ -1,6 +1,15 @@
 import { useState, useEffect } from 'react'
 import { useParams, Link } from 'react-router-dom'
-import { List, ListItem, Typography } from '@mui/material'
+import {
+  Card,
+  CardContent,
+  Divider,
+  List,
+  ListItem,
+  ListItemButton,
+  ListItemText,
+  Typography,
+} from '@mui/material'
 import userService from '../services/users'
 
 const UserView = () => {
@@ -22,23 +31,28 @@ const UserView = () => {
   }
 
   return (
-    <div>
-      <Typography variant="h4" component="h2" sx={{ marginTop: 2 }}>
-        {user.name}
-      </Typography>
+    <Card sx={{ marginTop: 2 }}>
+      <CardContent>
+        <Typography variant="h4" component="h2" gutterBottom>
+          {user.name}
+        </Typography>
 
-      <Typography variant="h6" component="h3" sx={{ marginTop: 2 }}>
-        added blogs
-      </Typography>
+        <Typography variant="h6" component="h3">
+          added blogs
+        </Typography>
 
-      <List>
-        {user.blogs.map(blog => (
-          <ListItem key={blog.id}>
-            <Link to={`/blogs/${blog.id}`}>{blog.title}</Link>
-          </ListItem>
-        ))}
-      </List>
-    </div>
+        <List>
+          {user.blogs.map(blog => (
+            <ListItem key={blog.id} disablePadding>
+              <ListItemButton component={Link} to={`/blogs/${blog.id}`}>
+                <ListItemText primary={blog.title} />
+              </ListItemButton>
+              <Divider />
+            </ListItem>
+          ))}
+        </List>
+      </CardContent>
+    </Card>
   )
 }
 
