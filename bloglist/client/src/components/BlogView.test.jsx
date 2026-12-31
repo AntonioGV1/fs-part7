@@ -30,7 +30,8 @@ describe('<BlogView />', () => {
     expect(screen.getByText(blog.url)).toBeInTheDocument()
     expect(screen.getByText(/7 likes/)).toBeInTheDocument()
 
-    expect(screen.queryByRole('button')).toBeNull()
+    expect(screen.queryByRole('button', { name: 'like' })).toBeNull()
+    expect(screen.queryByRole('button', { name: 'remove' })).toBeNull()
   })
 
   test('a logged in user who is not the creator sees only the like button', () => {

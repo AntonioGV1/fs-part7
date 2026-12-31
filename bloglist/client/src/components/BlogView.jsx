@@ -6,6 +6,8 @@ import {
   Typography,
 } from '@mui/material'
 
+import CommentForm from './CommentForm'
+
 const BlogView = ({ blog, user, likeBlog, removeBlog }) => {
   if (!blog) {
     return null
@@ -63,6 +65,8 @@ const BlogView = ({ blog, user, likeBlog, removeBlog }) => {
         <Typography variant="h6" component="h3">
           comments
         </Typography>
+
+        <CommentForm blogId={blog.id} />
 
         <ul>
           {(blog.comments ?? []).map((comment, index) => (
