@@ -58,6 +58,18 @@ const BlogView = ({ blog, user, likeBlog, removeBlog }) => {
           </Button>
         )}
       </CardActions>
+
+      <CardContent>
+        <Typography variant="h6" component="h3">
+          comments
+        </Typography>
+
+        <ul>
+          {(blog.comments ?? []).map((comment, index) => (
+            <li key={index}>{comment}</li>
+          ))}
+        </ul>
+      </CardContent>
     </Card>
   )
 }

@@ -63,4 +63,24 @@ blogsRouter.put('/:id', async (request, response) => {
   response.json(updatedBlog)
 })
 
+blogsRouter.post('/:id/comments', async (request, response) => {
+  const { comment } = request.body
+
+  if (typeof comment !== 'string' || !comment.trim()) {
+    return response.status(400).json({ error: 'comment is required' })
+  }
+
+  const updatedBlog = await Blog.findByIdAndUpdate(
+    request.params.id,
+    { $push: { comments: comment.trim() } },
+    { new: true },
+  ).populate('user', { username: 1, name: 1 })
+
+  if (!updatedBlog) {
+    return response.status(404).end()
+  }
+
+  response.status(201).json(updatedBlog)
+})
+
 module.exports = blogsRouter
