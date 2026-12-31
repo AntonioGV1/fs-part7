@@ -25,7 +25,7 @@ const BlogView = ({ blog, user, likeBlog, removeBlog }) => {
         <Typography>{blog.likes} likes</Typography>
 
         <Typography color="text.secondary">
-          {blog.user && `added by ${blog.user.name}`}
+          added by {blog.user.name}
         </Typography>
       </CardContent>
 
