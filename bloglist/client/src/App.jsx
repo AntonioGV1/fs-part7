@@ -16,6 +16,7 @@ import LoginForm from './components/LoginForm'
 import Navigation from './components/Navigation'
 import Notification from './components/Notification'
 import ErrorBoundary from './components/ErrorBoundary'
+import UserList from './components/UserList'
 import { useNotify } from './stores/notificationStore'
 import { useBlogs, useBlogActions } from './stores/blogStore'
 import { useUser, useUserActions } from './stores/userStore'
@@ -108,6 +109,8 @@ const App = () => {
       <ErrorBoundary key={location.pathname}>
         <Routes>
           <Route path="/" element={<BlogList blogs={blogs} />} />
+
+          <Route path="/users" element={<UserList />} />
 
           <Route
             path="/login"
