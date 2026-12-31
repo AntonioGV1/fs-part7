@@ -18,13 +18,14 @@ import Notification from './components/Notification'
 import ErrorBoundary from './components/ErrorBoundary'
 import { useNotify } from './stores/notificationStore'
 import { useBlogs, useBlogActions } from './stores/blogStore'
-import blogService from './services/blogs'
-import loginService from './services/login'
+import { useUser, useUserActions } from './stores/userStore'
 
 const App = () => {
   const [username, setUsername] = useState('')
   const [password, setPassword] = useState('')
-  const [user, setUser] = useState(null)
+
+  const user = useUser()
+  const { initialize: initializeUser, login, logout } = useUserActions()
 
   const blogs = useBlogs()
   const { initialize, createBlog, likeBlog, removeBlog } = useBlogActions()
@@ -38,29 +39,14 @@ const App = () => {
   }, [initialize])
 
   useEffect(() => {
-    try {
-      const loggedUserJSON = window.localStorage.getItem('loggedBlogappUser')
-      if (loggedUserJSON) {
-        const user = JSON.parse(loggedUserJSON)
-        setUser(user)
-        blogService.setToken(user.token)
-      }
-    } catch {
-      window.localStorage.removeItem('loggedBlogappUser')
-    }
-  }, [])
+    initializeUser()
+  }, [initializeUser])
 
   const handleLogin = async event => {
     event.preventDefault()
 
     try {
-      const loggedUser = await loginService.login({ username, password })
-      window.localStorage.setItem(
-        'loggedBlogappUser',
-        JSON.stringify(loggedUser),
-      )
-      blogService.setToken(loggedUser.token)
-      setUser(loggedUser)
+      await login({ username, password })
       setUsername('')
       setPassword('')
       navigate('/')
@@ -70,9 +56,7 @@ const App = () => {
   }
 
   const handleLogout = () => {
-    window.localStorage.removeItem('loggedBlogappUser')
-    blogService.setToken(null)
-    setUser(null)
+    logout()
     navigate('/')
   }
 
