@@ -14,14 +14,14 @@ const initialBlogs = [
     title: 'React patterns',
     author: 'Michael Chan',
     url: 'https://reactpatterns.com/',
-    likes: 7
+    likes: 7,
   },
   {
     title: 'Aprendiendo Express',
     author: 'Josesito',
     url: 'http://example.com/express',
-    likes: 3
-  }
+    likes: 3,
+  },
 ]
 
 const blogsInDb = async () => {
@@ -41,10 +41,14 @@ beforeEach(async () => {
   await User.deleteMany({})
 
   const passwordHash = await bcrypt.hash('secreto', 10)
-  const user = await new User({ username: 'root', name: 'Root', passwordHash }).save()
+  const user = await new User({
+    username: 'root',
+    name: 'Root',
+    passwordHash,
+  }).save()
 
   const savedBlogs = await Blog.insertMany(
-    initialBlogs.map(b => ({ ...b, user: user._id }))
+    initialBlogs.map(b => ({ ...b, user: user._id })),
   )
   user.blogs = savedBlogs.map(b => b._id)
   await user.save()
@@ -85,7 +89,7 @@ describe('adding a blog', () => {
       title: 'Canonical string reduction',
       author: 'Edsger W. Dijkstra',
       url: 'http://example.com/canonical',
-      likes: 12
+      likes: 12,
     }
 
     await api
@@ -106,7 +110,7 @@ describe('adding a blog', () => {
     const newBlog = {
       title: 'Sin token',
       author: 'Alguien',
-      url: 'http://example.com/sin-token'
+      url: 'http://example.com/sin-token',
     }
 
     await api.post('/api/blogs').send(newBlog).expect(401)
@@ -119,7 +123,7 @@ describe('adding a blog', () => {
     const newBlog = {
       title: 'Sin likes',
       author: 'Alguien',
-      url: 'http://example.com/sin-likes'
+      url: 'http://example.com/sin-likes',
     }
 
     const response = await api
@@ -211,7 +215,7 @@ describe('updating a blog', () => {
         title: blogToUpdate.title,
         author: blogToUpdate.author,
         url: blogToUpdate.url,
-        likes: newLikes
+        likes: newLikes,
       })
       .expect(200)
       .expect('Content-Type', /application\/json/)

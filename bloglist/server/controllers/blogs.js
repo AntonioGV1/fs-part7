@@ -32,13 +32,15 @@ blogsRouter.delete('/:id', userExtractor, async (request, response) => {
   }
 
   if (!blog.user || blog.user.toString() !== request.user._id.toString()) {
-    return response.status(403).json({ error: 'only the creator can delete this blog' })
+    return response
+      .status(403)
+      .json({ error: 'only the creator can delete this blog' })
   }
 
   await blog.deleteOne()
 
   request.user.blogs = request.user.blogs.filter(
-    id => id.toString() !== blog._id.toString()
+    id => id.toString() !== blog._id.toString(),
   )
   await request.user.save()
 
@@ -51,7 +53,7 @@ blogsRouter.put('/:id', async (request, response) => {
   const updatedBlog = await Blog.findByIdAndUpdate(
     request.params.id,
     { title, author, url, likes, user },
-    { new: true, runValidators: true, context: 'query' }
+    { new: true, runValidators: true, context: 'query' },
   ).populate('user', { username: 1, name: 1 })
 
   if (!updatedBlog) {

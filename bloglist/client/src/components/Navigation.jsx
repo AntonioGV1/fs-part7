@@ -20,7 +20,10 @@ const Navigation = ({ user, handleLogout }) => {
             <Button color="inherit" component={Link} to="/create" sx={hover}>
               create new
             </Button>
-            <Typography component="span" sx={{ marginLeft: 'auto', marginRight: 2 }}>
+            <Typography
+              component="span"
+              sx={{ marginLeft: 'auto', marginRight: 2 }}
+            >
               {user.name} logged in
             </Typography>
             <Button color="inherit" onClick={handleLogout} sx={hover}>

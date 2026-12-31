@@ -20,6 +20,6 @@ test('calls createBlog with the right details when a new blog is created', async
   expect(createBlog).toHaveBeenCalledWith({
     title: 'Testing forms',
     author: 'Form Author',
-    url: 'https://example.com/forms'
+    url: 'https://example.com/forms',
   })
 })

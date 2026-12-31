@@ -14,12 +14,12 @@ const usersInDb = async () => {
 }
 
 describe('when there is initially one user in db', () => {
-    beforeEach(async () => {
-      await User.deleteMany({})
-      await User.syncIndexes()
-      const passwordHash = await bcrypt.hash('secreto', 10)
-      await new User({ username: 'root', passwordHash }).save()
-    })
+  beforeEach(async () => {
+    await User.deleteMany({})
+    await User.syncIndexes()
+    const passwordHash = await bcrypt.hash('secreto', 10)
+    await new User({ username: 'root', passwordHash }).save()
+  })
 
   test('creation succeeds with a fresh username', async () => {
     const usersAtStart = await usersInDb()

@@ -5,7 +5,7 @@ import {
   Navigate,
   useNavigate,
   useLocation,
-  useMatch
+  useMatch,
 } from 'react-router-dom'
 
 import { Container } from '@mui/material'
@@ -30,9 +30,7 @@ const App = () => {
   const location = useLocation()
 
   useEffect(() => {
-    blogService.getAll().then(blogs =>
-      setBlogs(blogs)
-    )
+    blogService.getAll().then(blogs => setBlogs(blogs))
   }, [])
 
   useEffect(() => {
@@ -60,7 +58,10 @@ const App = () => {
 
     try {
       const loggedUser = await loginService.login({ username, password })
-      window.localStorage.setItem('loggedBlogappUser', JSON.stringify(loggedUser))
+      window.localStorage.setItem(
+        'loggedBlogappUser',
+        JSON.stringify(loggedUser),
+      )
       blogService.setToken(loggedUser.token)
       setUser(loggedUser)
       setUsername('')
@@ -82,9 +83,10 @@ const App = () => {
     try {
       const createdBlog = await blogService.create(blogObject)
 
-      const owner = typeof createdBlog.user === 'string'
-        ? { id: createdBlog.user, username: user.username, name: user.name }
-        : createdBlog.user
+      const owner =
+        typeof createdBlog.user === 'string'
+          ? { id: createdBlog.user, username: user.username, name: user.name }
+          : createdBlog.user
 
       setBlogs(blogs.concat({ ...createdBlog, user: owner }))
       notify(`a new blog ${createdBlog.title} by ${createdBlog.author} added`)
@@ -106,9 +108,11 @@ const App = () => {
         title: blog.title,
         url: blog.url,
       })
-      setBlogs(blogs.map(b =>
-        b.id === blog.id ? { ...returnedBlog, user: blog.user } : b
-      ))
+      setBlogs(
+        blogs.map(b =>
+          b.id === blog.id ? { ...returnedBlog, user: blog.user } : b,
+        ),
+      )
     } catch {
       notify('could not like the blog', 'error')
     }
@@ -131,9 +135,7 @@ const App = () => {
   }
 
   const match = useMatch('/blogs/:id')
-  const blog = match
-    ? blogs.find(b => b.id === match.params.id)
-    : null
+  const blog = match ? blogs.find(b => b.id === match.params.id) : null
 
   return (
     <Container>
@@ -154,8 +156,12 @@ const App = () => {
                 <LoginForm
                   username={username}
                   password={password}
-                  handleUsernameChange={({ target }) => setUsername(target.value)}
-                  handlePasswordChange={({ target }) => setPassword(target.value)}
+                  handleUsernameChange={({ target }) =>
+                    setUsername(target.value)
+                  }
+                  handlePasswordChange={({ target }) =>
+                    setPassword(target.value)
+                  }
                   handleSubmit={handleLogin}
                 />
               )
@@ -184,10 +190,7 @@ const App = () => {
               )
             }
           />
-          <Route
-            path="*"
-            element={<h2>404 - Page not found</h2>}
-          />
+          <Route path="*" element={<h2>404 - Page not found</h2>} />
         </Routes>
       </ErrorBoundary>
     </Container>

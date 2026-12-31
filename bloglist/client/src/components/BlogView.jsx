@@ -1,4 +1,10 @@
-import { Card, CardContent, CardActions, Button, Typography } from '@mui/material'
+import {
+  Card,
+  CardContent,
+  CardActions,
+  Button,
+  Typography,
+} from '@mui/material'
 
 const BlogView = ({ blog, user, likeBlog, removeBlog }) => {
   if (!blog) {
@@ -8,7 +14,7 @@ const BlogView = ({ blog, user, likeBlog, removeBlog }) => {
   const href = /^https?:\/\//.test(blog.url) ? blog.url : `https://${blog.url}`
 
   const isOwner = Boolean(
-    user && blog.user && blog.user.username === user.username
+    user && blog.user && blog.user.username === user.username,
   )
 
   return (
@@ -19,7 +25,9 @@ const BlogView = ({ blog, user, likeBlog, removeBlog }) => {
         </Typography>
 
         <Typography gutterBottom>
-          <a href={href} target="_blank" rel="noreferrer">{blog.url}</a>
+          <a href={href} target="_blank" rel="noreferrer">
+            {blog.url}
+          </a>
         </Typography>
 
         <Typography>{blog.likes} likes</Typography>
@@ -31,7 +39,11 @@ const BlogView = ({ blog, user, likeBlog, removeBlog }) => {
 
       <CardActions>
         {user && (
-          <Button variant="contained" size="small" onClick={() => likeBlog(blog)}>
+          <Button
+            variant="contained"
+            size="small"
+            onClick={() => likeBlog(blog)}
+          >
             like
           </Button>
         )}

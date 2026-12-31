@@ -7,7 +7,7 @@ import {
   TableHead,
   TableRow,
   Paper,
-  Typography
+  Typography,
 } from '@mui/material'
 
 const BlogList = ({ blogs }) => {
@@ -15,7 +15,11 @@ const BlogList = ({ blogs }) => {
 
   return (
     <div>
-      <Typography variant="h4" component="h2" sx={{ marginTop: 2, marginBottom: 2 }}>
+      <Typography
+        variant="h4"
+        component="h2"
+        sx={{ marginTop: 2, marginBottom: 2 }}
+      >
         blogs
       </Typography>
 

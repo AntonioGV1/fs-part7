@@ -9,7 +9,11 @@ const LoginForm = ({
 }) => {
   return (
     <div>
-      <Typography variant="h4" component="h2" sx={{ marginTop: 2, marginBottom: 2 }}>
+      <Typography
+        variant="h4"
+        component="h2"
+        sx={{ marginTop: 2, marginBottom: 2 }}
+      >
         Log in to application
       </Typography>
 

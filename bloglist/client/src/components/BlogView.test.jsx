@@ -10,12 +10,17 @@ describe('<BlogView />', () => {
     author: 'Test Author',
     url: 'https://example.com/testing',
     likes: 7,
-    user: { username: 'josea', name: 'Jose Antonio', id: 'u1' }
+    user: { username: 'josea', name: 'Jose Antonio', id: 'u1' },
   }
 
   const renderView = user =>
     render(
-      <BlogView blog={blog} user={user} likeBlog={vi.fn()} removeBlog={vi.fn()} />
+      <BlogView
+        blog={blog}
+        user={user}
+        likeBlog={vi.fn()}
+        removeBlog={vi.fn()}
+      />,
     )
 
   test('unauthenticated users see the blog info and likes, but no buttons', () => {
@@ -51,7 +56,7 @@ describe('<BlogView />', () => {
         user={{ username: 'otro', name: 'Otro Usuario' }}
         likeBlog={likeBlog}
         removeBlog={vi.fn()}
-      />
+      />,
     )
 
     await user.click(screen.getByRole('button', { name: 'like' }))

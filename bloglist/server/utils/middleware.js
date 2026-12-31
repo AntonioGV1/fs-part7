@@ -17,9 +17,10 @@ const unknownEndpoint = (request, response) => {
 // 4.20
 const tokenExtractor = (request, response, next) => {
   const authorization = request.get('authorization')
-  request.token = authorization && authorization.startsWith('Bearer ')
-    ? authorization.replace('Bearer ', '')
-    : null
+  request.token =
+    authorization && authorization.startsWith('Bearer ')
+      ? authorization.replace('Bearer ', '')
+      : null
   next()
 }
 
@@ -57,7 +58,9 @@ const errorHandler = (error, request, response, next) => {
     return response.status(400).json({ error: error.message })
   }
   if (error.name === 'MongoServerError' && error.code === 11000) {
-    return response.status(400).json({ error: 'expected `username` to be unique' })
+    return response
+      .status(400)
+      .json({ error: 'expected `username` to be unique' })
   }
   if (error.name === 'JsonWebTokenError') {
     return response.status(401).json({ error: 'token invalid' })
@@ -74,5 +77,5 @@ module.exports = {
   unknownEndpoint,
   tokenExtractor,
   userExtractor,
-  errorHandler
+  errorHandler,
 }
