@@ -16,6 +16,7 @@ import LoginForm from './components/LoginForm'
 import Navigation from './components/Navigation'
 import Notification from './components/Notification'
 import ErrorBoundary from './components/ErrorBoundary'
+import { useNotify } from './stores/notificationStore'
 import blogService from './services/blogs'
 import loginService from './services/login'
 
@@ -24,9 +25,9 @@ const App = () => {
   const [username, setUsername] = useState('')
   const [password, setPassword] = useState('')
   const [user, setUser] = useState(null)
-  const [notification, setNotification] = useState(null)
 
   const navigate = useNavigate()
+  const notify = useNotify()
   const location = useLocation()
 
   useEffect(() => {
@@ -45,13 +46,6 @@ const App = () => {
       window.localStorage.removeItem('loggedBlogappUser')
     }
   }, [])
-
-  const notify = (message, type = 'success') => {
-    setNotification({ message, type })
-    setTimeout(() => {
-      setNotification(null)
-    }, 5000)
-  }
 
   const handleLogin = async event => {
     event.preventDefault()
@@ -141,7 +135,7 @@ const App = () => {
     <Container>
       <Navigation user={user} handleLogout={handleLogout} />
 
-      <Notification notification={notification} />
+      <Notification />
 
       <ErrorBoundary key={location.pathname}>
         <Routes>

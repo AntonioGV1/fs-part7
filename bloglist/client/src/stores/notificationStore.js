@@ -1,0 +1,17 @@
+import { create } from 'zustand'
+
+let timeoutId
+
+const useNotificationStore = create(set => ({
+  notification: null,
+  notify: (message, type = 'success') => {
+    clearTimeout(timeoutId)
+    set({ notification: { message, type } })
+    timeoutId = setTimeout(() => set({ notification: null }), 5000)
+  },
+}))
+
+export const useNotification = () =>
+  useNotificationStore(state => state.notification)
+
+export const useNotify = () => useNotificationStore(state => state.notify)
